@@ -1,0 +1,8 @@
+name: local-pipeline-test
+jobs:
+  - name: Install dependencies
+    run: go mod tidy
+  - name: Run tests
+    run: go test ./... -coverprofile=c.out -v
+  - name: Build binary
+    run: go build -o app .
